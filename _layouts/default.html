@@ -20,6 +20,10 @@ layout: compress
   <body>
     {% include sidebar.html lang=lang %}
 
+    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar" aria-controls="sidebar">
+      <i class="fas fa-bars fa-fw"></i>
+    </button>
+
     <div id="main-wrapper" class="d-flex justify-content-center">
       <div class="container d-flex flex-column px-xxl-5">
         {% include topbar.html lang=lang %}
@@ -65,6 +69,9 @@ layout: compress
     </div>
 
     <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
+
+    <!-- Bind navigation without waiting for deferred third-party scripts. -->
+    <script src="{{ '/assets/js/dist/sidebar.min.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
     {% if site.pwa.enabled %}
       {% include_cached notification.html lang=lang %}

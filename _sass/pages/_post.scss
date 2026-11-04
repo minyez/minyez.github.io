@@ -359,6 +359,10 @@ header {
 
   @extend %btn-color;
 
+  @include bp.lt(bp.get(xl)) {
+    padding-left: v.$topbar-height;
+  }
+
   @include bp.xl {
     display: none !important;
   }

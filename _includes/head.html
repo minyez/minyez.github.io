@@ -1,4 +1,17 @@
 <head>
+  <script>
+    try {
+      if (
+        window.matchMedia('(min-width: 850px)').matches &&
+        sessionStorage.getItem('chirpy-sidebar-expanded') === 'false'
+      ) {
+        document.documentElement.setAttribute('sidebar-hidden', '');
+      }
+    } catch {
+      // Keep navigation usable when browser storage is unavailable.
+    }
+  </script>
+
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e">

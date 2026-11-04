@@ -9,6 +9,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
 
 #sidebar {
   @include mx.pl-pr(0);
+  @include mx.slide;
 
   position: fixed;
   top: 0;
@@ -28,8 +29,6 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
   }
 
   @include bp.lt(bp.get(lg)) {
-    @include mx.slide;
-
     transform: translateX(-#{v.$sidebar-width}); /* hide */
     -webkit-transform: translateX(-#{v.$sidebar-width});
 
@@ -336,6 +335,22 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     }
   } /* .sidebar-bottom */
 } /* #sidebar */
+
+@include bp.lg {
+  [sidebar-hidden] {
+    #sidebar {
+      transform: translateX(-100%);
+    }
+
+    #main-wrapper {
+      margin-left: 0;
+    }
+
+    #toc-popup {
+      left: 0;
+    }
+  }
+}
 
 [#{$sidebar-display}] {
   #main-wrapper {

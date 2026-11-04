@@ -74,6 +74,7 @@ function build(
 cleanup();
 
 export default [
+  build('sidebar'),
   build('commons'),
   build('home'),
   build('categories'),
