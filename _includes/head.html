@@ -92,11 +92,6 @@
     {% endfor %}
   {% endunless %}
 
-  <!-- Bootstrap -->
-  {% unless jekyll.environment == 'production' %}
-    <link rel="stylesheet" href="{{ site.data.origin.cors.bootstrap.css }}">
-  {% endunless %}
-
   <!-- Theme style -->
   <link rel="stylesheet" href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}">
 
