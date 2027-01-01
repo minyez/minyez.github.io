@@ -2,7 +2,7 @@
 title: Setting up HIP on Fedora for AMD GPUs
 date: 2026-11-28 19:28:52 +0800
 categories: programming
-tags: [HIP, AMD, Cpp, Fedora]
+tags: [HIP, AMD, Cpp, Fedora, ROCm, Thrust, GPU]
 math: false
 comments: true
 ---
@@ -19,7 +19,7 @@ sudo dnf -y install rocm-clang rocm-lld rocm-hip-devel rocminfo
 
 After successful installation, check the compiler version and confirm that ROCm detects the GPU:
 
-```
+```console
 $ hipcc --version
 HIP version: 7.2.53211-9999
 clang version 22.0.0.rocm
@@ -82,7 +82,7 @@ int main() {
 
 Compiling it using `hipcc`:
 
-```
+```console
 $ hipcc test_hip_compile.cpp -lamdhip64 -o test_hip_compile.exe
 $ ./test_hip_compile.exe
 PASS on AMD Radeon RX 6700 XT (gfx1031): got 42, expected 42
@@ -90,70 +90,70 @@ PASS on AMD Radeon RX 6700 XT (gfx1031): got 42, expected 42
 
 If `-lamdhip64` is not specified, the compilation threw `ld.lld undefined symbol` errors.
 
-```
+```console
 $ hipcc test_hip_compile.cpp -o test_hip_compile.exe
 ld.lld: error: undefined symbol: hipGetErrorString
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(check(hipError_t, char const*))
+>>>               /tmp/test_hip_compile-db4a87.o:(check(hipError_t, char const*))
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 >>> referenced 4 more times
 
 ld.lld: error: undefined symbol: __hipPopCallConfiguration
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(__device_stub__write_value(int*))
+>>>               /tmp/test_hip_compile-db4a87.o:(__device_stub__write_value(int*))
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: hipLaunchKernel
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(__device_stub__write_value(int*))
+>>>               /tmp/test_hip_compile-db4a87.o:(__device_stub__write_value(int*))
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: hipGetDevicePropertiesR0600
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: hipMalloc
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: __hipPushCallConfiguration
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: hipGetLastError
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: hipDeviceSynchronize
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: hipMemcpy
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: hipFree
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(main)
+>>>               /tmp/test_hip_compile-db4a87.o:(main)
 
 ld.lld: error: undefined symbol: __hipRegisterFatBinary
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(__hip_module_ctor)
+>>>               /tmp/test_hip_compile-db4a87.o:(__hip_module_ctor)
 
 ld.lld: error: undefined symbol: __hipRegisterFunction
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(__hip_module_ctor)
+>>>               /tmp/test_hip_compile-db4a87.o:(__hip_module_ctor)
 
 ld.lld: error: undefined symbol: __hipUnregisterFatBinary
 >>> referenced by test_hip_compile.cpp
->>>               /tmp/test_hip_compile-db4a87.o:(__hip_module_dtor)
+>>>               /tmp/test_hip_compile-db4a87.o:(__hip_module_dtor)
 clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-failed to execute:/usr/lib64/rocm/llvm/bin/clang++  -O3 --driver-mode=g++ -O3 --hip-link  -x hip test_hip_compile.cpp -o "test_hip_compile.exe"
+failed to execute:/usr/lib64/rocm/llvm/bin/clang++  -O3 --driver-mode=g++ -O3 --hip-link  -x hip test_hip_compile.cpp -o "test_hip_compile.exe"
 ```
 
 To avoid manually adding `-lamdhip64` to every `hipcc` command, we can add it to environment varaible
@@ -173,7 +173,7 @@ sudo dnf -y install hipblas-devel hipsolver-devel
 
 `dnf` also installs the AMD backends `rocblas` and `rocsolver`.
 
-## hipblas example
+### hipblas example
 
 Test matrix-matrix multiplication with `test_hipblas_gemm.cpp`
 
@@ -227,13 +227,13 @@ int main() {
 
 Build and run the example:
 
-```bash
+```console
 $ hipcc test_hipblas_gemm.cpp -lamdhip64 -lhipblas -o test_hipblas_gemm.exe
 $ ./test_hipblas_gemm.exe
 PASS: C = [[19, 22], [43, 50]]
 ```
 
-## hipsolver example
+### hipsolver example
 
 Use `test_hipsolver_gesv.cpp` to solv the linear system `Ax=b`
 
@@ -309,10 +309,59 @@ int main() {
 
 Build and run the example:
 
-```bash
+```console
 $ hipcc test_hipsolver_gesv.cpp -lamdhip64 -lhipsolver -o test_hipsolver_gesv.exe
 $ ./test_hipsolver_gesv.exe
 PASS: x = [1, 2]
+```
+
+## Parallel algorithms with rocThrust
+
+[rocThrust](https://rocm.docs.amd.com/projects/rocThrust/en/latest/)
+is the HIP port of the Thrust C++ parallel algorithms library.
+It keeps the `<thrust/...>` headers and the `thrust::` namespace.
+Its GPU algorithms use the parallel primitives in [rocPRIM](https://rocm.docs.amd.com/projects/rocPRIM/en/latest/).
+
+On Fedora 45, install both development packages.
+
+```console
+$ sudo dnf install rocthrust-devel rocprim-devel
+```
+
+In `test_hip_rocthrust.cpp`, we copy four integers from the host to the GPU,
+square them in place with `thrust::transform`, and sum the squares with
+`thrust::reduce`. The expected result is `1 + 4 + 9 + 16 = 30`.
+
+```cpp
+#include <thrust/device_vector.h>
+#include <thrust/functional.h>
+#include <thrust/host_vector.h>
+#include <thrust/reduce.h>
+#include <thrust/transform.h>
+
+#include <cstdio>
+
+int main() {
+    const thrust::host_vector<int> x{1, 2, 3, 4};
+    thrust::device_vector<int> d_x = x;
+
+    thrust::transform(d_x.begin(), d_x.end(), d_x.begin(), d_x.begin(),
+                      thrust::multiplies<int>{});
+    const int sum = thrust::reduce(d_x.begin(), d_x.end(), 0);
+
+    const bool passed = sum == 30;
+    std::printf("%s: sum of squares = %d\n", passed ? "PASS" : "FAIL", sum);
+    return passed ? 0 : 1;
+}
+```
+
+Both rocThrust and rocPRIM are header-only, so the only library we need to
+link explicitly for this example is the HIP runtime (`-lamdhip64`).
+
+```console
+$ hipcc -std=c++17 test_hip_rocthrust.cpp -lamdhip64 -o test_hip_rocthrust.exe
+$ ./test_hip_rocthrust.exe
+PASS: sum of squares = 30
 ```
 
 ------------------------------------------------------------------------
